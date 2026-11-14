@@ -62,7 +62,7 @@ const allRawPlantsData: Plant[] = [
     rating: 4.9,
     reviewsCount: 128,
     image: '/images/green-vatika/flowering/Adenium_Bonsai_Rs100.webp',
-    hoverImage: '/images/green-vatika/flowering/Adenium_Bonsai_Rs100.jpg',
+    hoverImage: '/images/green-vatika/flowering/Adenium_Bonsai_Rs100_Hover.webp',
     badge: 'Bestseller',
     discount: 44,
     description: 'Prized Adenium Obesum (Desert Rose) bonsai sapling featuring a swollen, water-storing sculptural caudex trunk and vibrant pink bell-shaped blooms. Extremely hardy in hot Indian weather, this sun-loving flowering succulent requires minimal watering and is a favorite for sunny terraces and balconies.',
@@ -287,7 +287,7 @@ const allRawPlantsData: Plant[] = [
     rating: 4.9,
     reviewsCount: 88,
     image: '/images/green-vatika/flowering/Krishna_Kamal_Passionflower_Rs50.webp',
-    hoverImage: '/images/green-vatika/flowering/Krishna_Kamal_Passionflower_Rs50.jpg',
+    hoverImage: '/images/green-vatika/flowering/Krishna_Kamal_Passionflower_Rs50_Closeup.webp',
     badge: 'New',
     discount: 47,
     description: 'Fascinating exotic flower symbolizing the five Pandavas and hundred Kauravas in Indian mythology. Intricate purple and white corona with delicate fragrance.',
@@ -303,6 +303,34 @@ const allRawPlantsData: Plant[] = [
       'Requires 5-6 hours of outdoor sunlight.',
       'Water deeply twice weekly; well-drained sandy loam soil.',
       'Protect from strong dry loo winds during summer peak.'
+    ]
+  },
+  {
+    id: 'naurang-gaillardia-blanket-flower',
+    name: 'Naurang Gaillardia (Blanket Flower)',
+    botanicalName: 'Gaillardia pulchella',
+    category: 'Flowering',
+    price: 40,
+    originalPrice: 75,
+    rating: 4.9,
+    reviewsCount: 94,
+    image: '/images/green-vatika/flowering/Naurang_Gaillardia_Rs40.webp',
+    hoverImage: '/images/green-vatika/flowering/Naurang_Gaillardia_Rs40_Alt.webp',
+    badge: 'Trending',
+    discount: 46,
+    description: 'Resilient and radiant Naurang Gaillardia (Blanket Flower) sapling featuring blazing crimson-red petals fringed with golden yellow tips. An exceptional continuous bloomer throughout Indian summers and monsoons, highly drought-tolerant and ideal for sunny garden beds and terrace planters.',
+    light: 'Direct Sunlight',
+    water: 'Moderate (2-3 Times/Week)',
+    difficulty: 'Easy',
+    airPurifying: false,
+    petFriendly: true,
+    height: '1.0 - 1.5 ft',
+    potSize: 'Standard Nursery Grower Bag (Pot Optional Add-on)',
+    careInstructions: [
+      'Thrives in 6+ hours of intense full sun daily.',
+      'Water only when the topsoil feels dry to the touch; never allow water stagnation.',
+      'Deadhead faded blooms periodically to boost fresh bud formation.',
+      'Grow in well-draining garden soil enriched with vermicompost or leaf mold.'
     ]
   },
   {

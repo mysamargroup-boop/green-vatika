@@ -1238,7 +1238,7 @@ export const blogPostsData: BlogPost[] = [
     "date": "November 6, 2026",
     "readTime": "7 min read",
     "category": "Bonsai & Succulents",
-    "image": "/images/green-vatika/outdoor/Adenium_Bonsai_Rs100.webp",
+    "image": "/images/green-vatika/flowering/Adenium_Bonsai_Rs100.webp",
     "tags": [
       "adenium bonsai",
       "desert rose",

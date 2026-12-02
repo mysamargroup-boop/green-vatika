@@ -121,32 +121,32 @@ export default function App() {
   useEffect(() => {
     const metaMap: Record<ViewState, { title: string; desc: string }> = {
       home: {
-        title: 'Green Vatika — Premium Plant Nursery | Indoor, Outdoor & Flowering Plants',
-        desc: 'Green Vatika is a trusted premium plant nursery offering healthy indoor plants, outdoor plants, flowering plants, fruit trees, succulents, bonsai and organic gardening essentials.',
+        title: 'Green Vatika — Plant Nursery in Narsinghpur | Flowering Plants, Adenium & Clay Pots',
+        desc: 'Green Vatika is a local plant nursery in Teen Puliya, Narsinghpur offering 31 sun-hardy flowering, fragrant, climbing and outdoor plants plus handcrafted terracotta clay pots.',
       },
       about: {
         title: 'About Us — Green Vatika Nursery',
-        desc: 'Learn about Green Vatika Nursery, our 10+ year legacy, 15 acres of organic greenhouses, and our commitment to bringing healthy greenery to your home.',
+        desc: 'Learn about Green Vatika Nursery in Narsinghpur, founded by Rajkumar Patel, offering organically nurtured flowering plants, climbers, Adenium bonsai, and baked clay gamlas.',
       },
       categories: {
         title: 'Plant Categories — Green Vatika Nursery',
-        desc: 'Explore our wide range of plant categories including Indoor, Outdoor, Flowering, Fruit trees, Succulents, Bonsai, Pots, and Gardening Tools.',
+        desc: 'Explore our 6 collections including Flowering Plants, Outdoor Shrubs, Fragrant Puja Plants, Climbers & Vines, Adenium Bonsai, and Handcrafted Terracotta Pots.',
       },
       shop: {
         title: 'Shop Flowering Plants, Adenium Bonsai & Terracotta Pots — Green Vatika',
-        desc: 'Browse acclimatized outdoor flowering plants, desi roses, climbers, Adenium bonsai, and baked clay terracotta gamlas ready for pickup at our Narsinghpur nursery.',
+        desc: 'Browse all 31 acclimatized flowering plants, desi roses, climbers, Adenium bonsai, and baked clay terracotta gamlas ready for pickup at our Narsinghpur nursery.',
       },
       quiz: {
         title: 'Plant Matcher Quiz — Find Your Perfect Plant | Green Vatika',
-        desc: 'Take our interactive plant quiz to discover the ideal indoor or outdoor plants tailored to your light, watering, and space preferences.',
+        desc: 'Answer 3 quick questions to match flowering, fragrant, climbing, or sun-hardy Adenium plants to your balcony sunlight and watering routine.',
       },
       services: {
         title: 'Landscape & Gardening Services — Green Vatika Nursery',
-        desc: 'Professional garden landscaping, AMC plant maintenance, terrace garden setups, living green wall installations, and plant doctor consultations.',
+        desc: 'Balcony and terrace garden setups, garden landscaping, seasonal flowering beds, and WhatsApp plant doctor consultations in Narsinghpur and MP.',
       },
       blog: {
-        title: 'Plant Care & Gardening Blog — Green Vatika Nursery',
-        desc: 'Read expert advice from senior horticulturists on houseplant care, watering tips, balcony gardening, and NASA air-purifying plants.',
+        title: 'Plant Care & Gardening Guides — Green Vatika Nursery Blog',
+        desc: 'Practical Central Indian gardening guides by Green Vatika specialists on desi rose care, Adenium bonsai, mitti ka gamla vs plastic, and balcony climbers.',
       },
       'blog-post': {
         title: selectedBlogPost ? `${selectedBlogPost.title} — Green Vatika Nursery Blog` : 'Gardening Guide — Green Vatika Nursery',
@@ -801,7 +801,7 @@ export default function App() {
                   Popular Searches
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {['Indoor', 'Air Purifiers', 'Flowering', 'Fruit Trees', 'Succulents', 'Bonsai'].map((tag) => (
+                  {['Desi Rose', 'Marigold', 'Adenium', 'Sevanti', 'Mogara', 'Bougainvillea'].map((tag) => (
                     <button
                       key={tag}
                       onClick={() => setSearchQuery(tag)}
@@ -824,7 +824,7 @@ export default function App() {
                   <div className="text-center py-10 bg-secondary/30 rounded-2xl border border-dashed border-border p-4">
                     <Search className="h-8 w-8 mx-auto text-muted-foreground/50 mb-2" />
                     <div className="font-bold text-sm text-foreground">No plants found for "{searchQuery}"</div>
-                    <div className="text-xs text-muted-foreground mt-1">Try searching for Indoor, Snake Plant, or Bonsai.</div>
+                    <div className="text-xs text-muted-foreground mt-1">Try searching for Rose, Adenium, Mogara, Sevanti, or Terracotta.</div>
                   </div>
                 ) : (
                   searchResults.map((plant) => (

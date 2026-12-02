@@ -25,7 +25,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onShopClick, onVisitCl
       tagline: 'Authentic Indian Flora',
       title: 'Bringing Nature Into Your Space',
       subtitle:
-        'Discover healthy indoor plants, fragrant desi roses, sculptural adenium bonsai, and artisanal terracotta planters — freshly nurtured at Green Vatika.',
+        'Explore 31 sun-hardy flowering plants, fragrant desi roses, sculptural Adenium bonsai, and baked terracotta planters — freshly nurtured at Green Vatika.',
       ctaText: 'Shop Live Plants',
       ctaSecondaryText: 'Visit Nursery (Teen Puliya)',
       image: '/images/green-vatika/chatgpt_generated/chatgpt_image_1_1672x941.webp',

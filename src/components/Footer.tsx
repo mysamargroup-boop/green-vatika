@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateView }) => {
             </button>
 
             <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-              Bringing nature closer to your home. We grow healthy indoor plants, outdoor landscaping greenery, fruit varieties, succulents & organic care supplies.
+              Bringing nature closer to your home. We cultivate 31 sun-hardy flowering, fragrant, climbing &amp; outdoor garden plants alongside baked terracotta clay gamlas in Narsinghpur.
             </p>
 
             {/* Contact Details Bar (Phone, Email, Website) */}
@@ -141,12 +141,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateView }) => {
               Categories
             </h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><button onClick={(e) => nav('shop', e)} className="hover:text-primary transition-colors text-left">Indoor Air Purifiers</button></li>
+              <li><button onClick={(e) => nav('shop', e)} className="hover:text-primary transition-colors text-left">Flowering &amp; Roses</button></li>
               <li><button onClick={(e) => nav('shop', e)} className="hover:text-primary transition-colors text-left">Outdoor Garden Plants</button></li>
+              <li><button onClick={(e) => nav('shop', e)} className="hover:text-primary transition-colors text-left">Fragrant Puja Flora</button></li>
               <li><button onClick={(e) => nav('shop', e)} className="hover:text-primary transition-colors text-left">Flowering Climbers</button></li>
-              <li><button onClick={(e) => nav('shop', e)} className="hover:text-primary transition-colors text-left">All-Season Fruit Trees</button></li>
-              <li><button onClick={(e) => nav('shop', e)} className="hover:text-primary transition-colors text-left">Miniature Bonsai</button></li>
-              <li><button onClick={(e) => nav('shop', e)} className="hover:text-primary transition-colors text-left">Organic Soil & Pots</button></li>
+              <li><button onClick={(e) => nav('shop', e)} className="hover:text-primary transition-colors text-left">Adenium Bonsai</button></li>
+              <li><button onClick={(e) => nav('shop', e)} className="hover:text-primary transition-colors text-left">Terracotta Clay Gamlas</button></li>
             </ul>
           </div>
 

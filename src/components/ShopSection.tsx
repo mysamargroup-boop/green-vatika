@@ -276,12 +276,25 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
 
                       {/* Pot Status Indicator */}
                       <div className="flex items-center justify-between text-[10px] text-muted-foreground pb-1 border-t border-border/20 pt-1">
-                        <span className="font-semibold text-emerald-600 dark:text-emerald-400 truncate">
-                          Grower Polybag
-                        </span>
-                        <span className="font-bold text-[9px] text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded shrink-0">
-                          +Pot ₹60
-                        </span>
+                        {plant.category === 'Pots' ? (
+                          <>
+                            <span className="font-semibold text-emerald-600 dark:text-emerald-400 truncate">
+                              Baked Terracotta
+                            </span>
+                            <span className="font-bold text-[9px] text-primary bg-primary/10 px-1.5 py-0.5 rounded shrink-0">
+                              8-Inch Gamla
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <span className="font-semibold text-emerald-600 dark:text-emerald-400 truncate">
+                              Grower Polybag
+                            </span>
+                            <span className="font-bold text-[9px] text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded shrink-0">
+                              +Pot ₹60
+                            </span>
+                          </>
+                        )}
                       </div>
                     </div>
 

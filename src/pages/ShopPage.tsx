@@ -329,7 +329,9 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
                     {/* Packaging Notice Pill */}
                     <div className="text-[11px] text-muted-foreground bg-secondary/40 px-2.5 py-1 rounded-lg border border-border/40 font-medium">
-                      Shipped in root-ball grower polybag. (Pot optional)
+                      {plant.category === 'Pots'
+                        ? 'Handcrafted baked clay pot (Pickup at nursery)'
+                        : 'Healthy nursery grower bag (Terracotta pot +₹60)'}
                     </div>
                   </div>
 

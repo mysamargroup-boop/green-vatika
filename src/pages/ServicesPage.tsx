@@ -77,13 +77,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onBack }) => {
     },
     {
       id: 'corporate-greening',
-      title: 'Corporate Office & Commercial Biophilic Design',
-      subtitle: 'NASA-certified air-purifying indoor flora, living vertical green walls, and stress-reducing plant displays for workspaces.',
+      title: 'Corporate Office & Courtyard Greening',
+      subtitle: 'Hardy shrubs, entrance planters, and structured flower beds tailored for offices, clinics, and commercial spaces.',
       image: '/images/green-vatika/categories/pots.webp',
       price: 'Custom Corporate Quotes',
       timeline: 'Flexible Turnaround',
       scope: [
-        'Low-Light Tolerance Specimen Selection (ZZ Plant, Snake Plant, Areca Palm)',
+        'Site-Matched Selection (Madhu Kamini, Chandani, Adenium, Terracotta Planters)',
         'Self-Watering Modern Planters Designed for Office Carpet Floors',
         'Zero-Odor Organic Soil Conditioning',
         'Bi-Weekly Scheduled Pruning, Leaf Polishing, and Health Audit',

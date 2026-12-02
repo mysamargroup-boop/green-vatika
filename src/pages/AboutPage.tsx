@@ -103,7 +103,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBack, onNavigateContact 
         {/* Full-width Background Image */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/green-vatika/chatgpt_generated/chatgpt_image_3_1254x1254.webp"
+            src="/images/green-vatika/hero/hero_green_vatika_nursery.webp"
             alt="Green Vatika Nursery Polyhouses"
             className="w-full h-full object-cover object-center scale-105 transition-transform duration-[8000ms]"
           />

@@ -281,7 +281,9 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                   )}
                 </div>
                 <div className="text-[11px] text-muted-foreground mt-0.5">
-                  Inclusive of all taxes {includePot ? `• Includes +₹${potPrice * quantity} planter` : '• Delivered in root-ball grower sleeve'}
+                  {plant.category === 'Pots'
+                    ? 'Direct Narsinghpur nursery pickup • Baked 8-inch terracotta gamla'
+                    : `Inclusive of all taxes ${includePot ? `• Includes +₹${potPrice * quantity} planter` : '• Nursery grower polybag (Pot optional)'}`}
                 </div>
               </div>
 
@@ -370,27 +372,29 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                   </div>
                 </div>
 
-                {/* Planter Add-on Toggle */}
-                <div
-                  role="checkbox"
-                  aria-checked={includePot}
-                  tabIndex={0}
-                  onClick={() => setIncludePot(!includePot)}
-                  className={`flex items-center gap-2.5 px-3 py-1.5 rounded-xl border cursor-pointer transition-all ${
-                    includePot
-                      ? 'border-primary bg-primary/10 text-primary font-extrabold'
-                      : 'border-border/80 bg-secondary/30 text-muted-foreground hover:border-primary/40'
-                  }`}
-                >
+                {/* Planter Add-on Toggle (shown for plants only, not standalone Pots) */}
+                {plant.category !== 'Pots' && (
                   <div
-                    className={`h-4 w-4 rounded-md border flex items-center justify-center ${
-                      includePot ? 'border-primary bg-primary text-white' : 'border-muted-foreground bg-card'
+                    role="checkbox"
+                    aria-checked={includePot}
+                    tabIndex={0}
+                    onClick={() => setIncludePot(!includePot)}
+                    className={`flex items-center gap-2.5 px-3 py-1.5 rounded-xl border cursor-pointer transition-all ${
+                      includePot
+                        ? 'border-primary bg-primary/10 text-primary font-extrabold'
+                        : 'border-border/80 bg-secondary/30 text-muted-foreground hover:border-primary/40'
                     }`}
                   >
-                    {includePot && <Check className="h-3 w-3 stroke-[3]" />}
+                    <div
+                      className={`h-4 w-4 rounded-md border flex items-center justify-center ${
+                        includePot ? 'border-primary bg-primary text-white' : 'border-muted-foreground bg-card'
+                      }`}
+                    >
+                      {includePot && <Check className="h-3 w-3 stroke-[3]" />}
+                    </div>
+                    <span className="text-xs">Add Handcrafted Terracotta Pot (+₹{potPrice})</span>
                   </div>
-                  <span className="text-xs">Add Handcrafted Terracotta Pot (+₹{potPrice})</span>
-                </div>
+                )}
               </div>
             </div>
 
@@ -409,20 +413,20 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 <span className="font-extrabold text-foreground">{plant.difficulty}</span>
               </div>
               <div className="p-2.5 rounded-xl bg-secondary/40 border border-border/60">
-                <span className="text-[10px] text-muted-foreground font-bold uppercase block">Guarantee</span>
-                <span className="font-extrabold text-emerald-600">7-Day Transit</span>
+                <span className="text-[10px] text-muted-foreground font-bold uppercase block">Stock Type</span>
+                <span className="font-extrabold text-emerald-600">Sun-Hardened</span>
               </div>
             </div>
 
-            {/* Packaging & Safety Reassurance */}
+            {/* Nursery Pickup & Support Reassurance */}
             <div className="grid grid-cols-2 gap-2 text-[11px] text-muted-foreground pt-1">
               <div className="flex items-center gap-1.5">
                 <Truck className="h-3.5 w-3.5 text-primary shrink-0" />
-                <span>Moisture-lock ventilated transit box</span>
+                <span>Pick up fresh at Teen Puliya nursery</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <RotateCcw className="h-3.5 w-3.5 text-primary shrink-0" />
-                <span>100% Free replacement warranty</span>
+                <span>Free WhatsApp plant doctor support</span>
               </div>
             </div>
           </div>

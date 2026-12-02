@@ -34,7 +34,12 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
   onSelectPlant,
 }) => {
   const relatedPosts = blogPostsData.filter((p) => p.id !== post.id).slice(0, 3);
-  const featuredPlants = plantsData.slice(0, 4);
+  const mappedPlants = post.relatedPlantIds?.length
+    ? post.relatedPlantIds
+        .map((pid) => plantsData.find((p) => p.id === pid))
+        .filter((p): p is (typeof plantsData)[number] => Boolean(p))
+    : [];
+  const featuredPlants = mappedPlants.length > 0 ? mappedPlants : plantsData.slice(0, 4);
 
   const handleShare = () => {
     if (navigator.clipboard) {
@@ -87,7 +92,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
               </div>
               <div>
                 <div className="font-extrabold text-sm text-foreground">{post.author}</div>
-                <div className="text-xs text-muted-foreground">Senior Propagator &amp; Horticulturist</div>
+                <div className="text-xs text-muted-foreground">{post.authorRole || 'Green Vatika Nursery Specialist'}</div>
               </div>
             </div>
 
@@ -123,7 +128,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
             {post.sections && post.sections.length > 0 ? (
               <div className="space-y-10 pt-2">
                 {post.sections.map((section, sIdx) => (
-                  <div key={sIdx} className="space-y-4">
+                  <div key={sIdx} id={`section-${sIdx}`} className="space-y-4 scroll-mt-24">
                     {section.heading && (
                       <div className="space-y-1 pt-6 border-t border-border/40 first:border-t-0 first:pt-0">
                         <h2 className="font-heading text-2xl sm:text-3xl font-black text-foreground flex items-center gap-3">
@@ -238,34 +243,41 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
                 Explore the acclimatized flora varieties and organic potting supplies grown directly at our Narsinghpur polyhouses referenced in this article:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                {plantsData.slice(0, 4).map((p) => (
-                  <button
-                    key={p.id}
-                    onClick={() => onSelectPlant(p)}
-                    className="flex items-center gap-3 p-3 rounded-2xl bg-secondary/40 hover:bg-secondary border border-border/60 transition-all text-left cursor-pointer group hover:border-primary/40"
-                  >
-                    <img
-                      src={p.image}
-                      alt={p.name}
-                      className="w-12 h-14 rounded-xl object-cover shrink-0 border border-border/60"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-black text-foreground group-hover:text-primary transition-colors truncate">
-                        {p.name}
+                {featuredPlants.map((p) => {
+                  const catSlug = (p.category || 'plants').toLowerCase().trim().replace(/\s+/g, '-');
+                  return (
+                    <a
+                      key={p.id}
+                      href={`/product/${catSlug}/${p.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectPlant(p);
+                      }}
+                      className="flex items-center gap-3 p-3 rounded-2xl bg-secondary/40 hover:bg-secondary border border-border/60 transition-all text-left cursor-pointer group hover:border-primary/40"
+                    >
+                      <img
+                        src={p.image}
+                        alt={p.name}
+                        className="w-12 h-14 rounded-xl object-cover shrink-0 border border-border/60"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-black text-foreground group-hover:text-primary transition-colors truncate">
+                          {p.name}
+                        </div>
+                        <div className="text-[11px] text-muted-foreground italic truncate">
+                          {p.botanicalName}
+                        </div>
+                        <div className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mt-0.5">
+                          ₹{p.price}{' '}
+                          <span className="text-[10px] text-muted-foreground line-through font-normal">
+                            ₹{p.originalPrice}
+                          </span>
+                        </div>
                       </div>
-                      <div className="text-[11px] text-muted-foreground italic truncate">
-                        {p.botanicalName}
-                      </div>
-                      <div className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mt-0.5">
-                        ₹{p.price}{' '}
-                        <span className="text-[10px] text-muted-foreground line-through font-normal">
-                          ₹{p.originalPrice}
-                        </span>
-                      </div>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-0.5 shrink-0" />
-                  </button>
-                ))}
+                      <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-0.5 shrink-0" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
@@ -399,12 +411,14 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
                 </div>
                 <ul className="space-y-2 text-xs sm:text-sm font-semibold">
                   {post.tableOfContents.map((item, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-2.5 text-foreground/80 hover:text-primary transition-colors py-1 cursor-default"
-                    >
-                      <span className="h-2 w-2 rounded-full bg-primary shrink-0 mt-1.5" />
-                      <span>{item}</span>
+                    <li key={idx}>
+                      <a
+                        href={`#section-${idx}`}
+                        className="flex items-start gap-2.5 text-foreground/80 hover:text-primary transition-colors py-1"
+                      >
+                        <span className="h-2 w-2 rounded-full bg-primary shrink-0 mt-1.5" />
+                        <span>{item}</span>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -421,30 +435,37 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
               </div>
 
               <div className="space-y-3">
-                {featuredPlants.map((plant) => (
-                  <div
-                    key={plant.id}
-                    onClick={() => onSelectPlant(plant)}
-                    className="flex items-center gap-3 p-2.5 rounded-2xl bg-secondary/30 hover:bg-secondary/60 border border-border/60 transition-all cursor-pointer group"
-                  >
-                    <LazyImage
-                      src={plant.image}
-                      alt={plant.name}
-                      aspectRatio="aspect-[3/4]"
-                      className="h-14 w-11 rounded-xl object-cover border shrink-0"
-                    />
-                    <div className="flex-1 min-w-0">
-                      <div className="font-extrabold text-xs text-foreground group-hover:text-primary transition-colors truncate">
-                        {plant.name}
+                {featuredPlants.map((plant) => {
+                  const catSlug = (plant.category || 'plants').toLowerCase().trim().replace(/\s+/g, '-');
+                  return (
+                    <a
+                      key={plant.id}
+                      href={`/product/${catSlug}/${plant.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectPlant(plant);
+                      }}
+                      className="flex items-center gap-3 p-2.5 rounded-2xl bg-secondary/30 hover:bg-secondary/60 border border-border/60 transition-all cursor-pointer group"
+                    >
+                      <LazyImage
+                        src={plant.image}
+                        alt={plant.name}
+                        aspectRatio="aspect-[3/4]"
+                        className="h-14 w-11 rounded-xl object-cover border shrink-0"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="font-extrabold text-xs text-foreground group-hover:text-primary transition-colors truncate">
+                          {plant.name}
+                        </div>
+                        <div className="text-[10px] text-muted-foreground italic truncate">
+                          {plant.botanicalName}
+                        </div>
+                        <div className="text-xs font-black text-primary mt-0.5">₹{plant.price}</div>
                       </div>
-                      <div className="text-[10px] text-muted-foreground italic truncate">
-                        {plant.botanicalName}
-                      </div>
-                      <div className="text-xs font-black text-primary mt-0.5">₹{plant.price}</div>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-0.5 shrink-0" />
-                  </div>
-                ))}
+                      <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-0.5 shrink-0" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
@@ -475,56 +496,66 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
             <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-foreground">
               More Gardening Guides &amp; Articles
             </h3>
-            <button
-              onClick={onBack}
+            <a
+              href="/blog"
+              onClick={(e) => {
+                e.preventDefault();
+                onBack();
+              }}
               className="text-xs font-extrabold text-primary hover:underline flex items-center gap-1 cursor-pointer"
             >
-              <span>View All 5 Guides</span>
+              <span>View All {blogPostsData.length} Guides</span>
               <ChevronRight className="h-3.5 w-3.5" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {relatedPosts.map((rel) => (
               <article
                 key={rel.id}
-                onClick={() => {
-                  onSelectPost(rel);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="group rounded-3xl bg-card border border-border/80 hover:border-primary/40 hover:shadow-xl transition-all cursor-pointer overflow-hidden flex flex-col justify-between"
+                className="group rounded-3xl bg-card border border-border/80 hover:border-primary/40 hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between"
               >
-                <div>
-                  <div className="aspect-[16/10] overflow-hidden relative">
-                    <img
-                      src={rel.image}
-                      alt={rel.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute top-3 left-3 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-primary text-white shadow-xs">
-                      {rel.category}
+                <a
+                  href={`/blog?id=${rel.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectPost(rel);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="flex-1 flex flex-col justify-between cursor-pointer text-left"
+                >
+                  <div>
+                    <div className="aspect-[16/10] overflow-hidden relative">
+                      <img
+                        src={rel.image}
+                        alt={rel.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3 left-3 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-primary text-white shadow-xs">
+                        {rel.category}
+                      </span>
+                    </div>
+                    <div className="p-5 space-y-2">
+                      <div className="text-[11px] text-muted-foreground font-semibold flex items-center gap-2">
+                        <span>{rel.date}</span>
+                        <span>•</span>
+                        <span>{rel.readTime}</span>
+                      </div>
+                      <h4 className="font-heading font-extrabold text-base text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                        {rel.title}
+                      </h4>
+                      <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                        {rel.excerpt}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-5 pt-0">
+                    <span className="text-xs font-bold text-primary flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Read Guide <ChevronRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
-                  <div className="p-5 space-y-2">
-                    <div className="text-[11px] text-muted-foreground font-semibold flex items-center gap-2">
-                      <span>{rel.date}</span>
-                      <span>•</span>
-                      <span>{rel.readTime}</span>
-                    </div>
-                    <h4 className="font-heading font-extrabold text-base text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                      {rel.title}
-                    </h4>
-                    <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                      {rel.excerpt}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-5 pt-0">
-                  <span className="text-xs font-bold text-primary flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    Read Guide <ChevronRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
+                </a>
               </article>
             ))}
           </div>

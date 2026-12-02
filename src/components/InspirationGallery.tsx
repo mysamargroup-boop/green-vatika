@@ -16,7 +16,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ onSelect
       location: 'Apartment Balcony, Jabalpur',
       description: 'Morning sunlight paradise featuring Desi Red Rose, Dahlias & Yellow Marigold in terracotta planters.',
       image: '/images/green-vatika/chatgpt_generated/chatgpt_image_2_1254x1254.webp',
-      featuredPlantId: 'plant-1', // Desi Red Rose
+      featuredPlantId: 'desi-red-rose-gulab',
       plantTag: 'Desi Gulab (₹70)',
     },
     {
@@ -25,8 +25,8 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ onSelect
       location: 'Indoor Lounge, Bhopal',
       description: 'Air-purifying green corner with thriving lush foliage requiring minimal watering and indirect daylight.',
       image: '/images/green-vatika/chatgpt_generated/chatgpt_image_3_1254x1254.webp',
-      featuredPlantId: 'plant-5', // Bougainvillea or Indoor
-      plantTag: 'Foliage Plants (₹120)',
+      featuredPlantId: 'chandani-crepe-jasmine',
+      plantTag: 'Chandani Shrub (₹60)',
     },
     {
       id: 3,
@@ -34,7 +34,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ onSelect
       location: 'Terrace Garden, Narsinghpur',
       description: 'Sculptural Adenium Desert Rose Bonsai thriving under intense 40°C central Indian summer sun.',
       image: '/images/green-vatika/chatgpt_generated/chatgpt_image_6_1254x1254.webp',
-      featuredPlantId: 'plant-3', // Adenium Bonsai
+      featuredPlantId: 'adenium-bonsai-desert-rose',
       plantTag: 'Adenium Bonsai (₹100)',
     },
     {
@@ -43,7 +43,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ onSelect
       location: 'Villa Front Porch, Hoshangabad',
       description: 'Profuse blooming clusters in heavy clay pots welcoming guests with natural fragrance.',
       image: '/images/green-vatika/chatgpt_generated/chatgpt_image_4_1254x1254.webp',
-      featuredPlantId: 'plant-2', // Marigold Genda
+      featuredPlantId: 'yellow-marigold-genda',
       plantTag: 'Genda Marigold (₹45)',
     },
   ];

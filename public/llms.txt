@@ -1,41 +1,43 @@
-# Green Vatika Nursery
+# Green Vatika Nursery (ग्रीन वाटिका नर्सरी)
+> Local plant nursery near Teen Puliya, ITWARA Bazar Road, Narsinghpur (Madhya Pradesh), supplying outdoor flowering plants, Adenium bonsai, climbers, and handcrafted clay terracotta pots for nursery pickup.
 
-> Green Vatika is a premier plant nursery and landscape design enterprise based in Narsinghpur, Madhya Pradesh, India. We specialize in air-purifying indoor house plants, outdoor garden plants, grafted fruit trees, exotic succulents, ficus bonsai, handcrafted planters, organic soil mixes, and professional landscape maintenance (AMC).
+## Nursery Details
+- **Canonical URL**: https://www.greenvatika.co/
+- **Location**: Teen Puliya, ITWARA Bazar Road, Narsinghpur, Madhya Pradesh 487001, India
+- **Hours**: Open Daily 8:00 AM - 7:30 PM IST
+- **Ordering & Fulfilment**: Online courier shipping is currently paused. Visitors browse catalog varieties online and visit our Narsinghpur nursery or confirm stock via WhatsApp (+91 91798 12429 / +91 94794 80068).
 
-## Core Offerings
+## Current Stock & Pricing (₹40 – ₹160)
+- [Adenium Bonsai (Desert Rose)](https://www.greenvatika.co/product/outdoor/adenium-bonsai-desert-rose) (₹100)
+- [Bougainvillea (Kagaz Ke Phool)](https://www.greenvatika.co/product/outdoor/bougainvillea-magenta) (₹160)
+- [Desi Red Rose (Fragrant Gulab)](https://www.greenvatika.co/product/flowering/desi-red-rose-gulab) (₹70)
+- [Yellow Marigold (Genda)](https://www.greenvatika.co/product/flowering/yellow-marigold-genda) (₹45)
+- [Dahlia (Dinnerplate Hybrid)](https://www.greenvatika.co/product/flowering/dahlia-magenta-bloom) (₹50)
+- [Aparajita (Blue Butterfly Pea)](https://www.greenvatika.co/product/flowering/aparajita-blue-pea) (₹50)
+- [Mogara (Fragrant Arabian Jasmine)](https://www.greenvatika.co/product/flowering/mogara-arabian-jasmine) (₹70)
+- [Chandani (Crepe Jasmine)](https://www.greenvatika.co/product/flowering/chandani-crepe-jasmine) (₹60)
+- [Krishna Kamal (Passion Flower)](https://www.greenvatika.co/product/flowering/krishna-kamal-passionflower) (₹50)
+- [Naurang Gaillardia (Blanket Flower)](https://www.greenvatika.co/product/flowering/naurang-gaillardia-blanket-flower) (₹40)
+- [Jatropha (Spicy Coral Bush)](https://www.greenvatika.co/product/flowering/jatropha-coral-plant) (₹80)
+- [Petunia (Pink Trumpet Hybrid)](https://www.greenvatika.co/product/flowering/petunia-pink-bloom) (₹45)
+- [Gudhal (Cream Red-Center Hibiscus)](https://www.greenvatika.co/product/flowering/gudhal-cream-hibiscus) (₹70)
+- [Handcrafted Terracotta Clay Gamla (8-Inch)](https://www.greenvatika.co/product/pots/handcrafted-terracotta-planter) (₹60)
 
-- [Indoor House Plants](https://greenvatika.co/#shop): Air-purifying Snake Plants, Peace Lilies, Areca Palms, Monstera Deliciosa, Money Plants, and Rubber Plants.
-- [Outdoor & Flowering Plants](https://greenvatika.co/#categories): Bougainvillea, Hibiscus, Rose, Jasmine, Jasmine Mogra, and seasonal bloomers.
-- [Fruit Trees & Saplings](https://greenvatika.co/#categories): Grafted Mango (Dasheri, Alphonso), All-Season Meyer Lemon, Guava, Pomegranate, and Papaya.
-- [Exotic Succulents & Bonsai](https://greenvatika.co/#categories): Jade Plants, Aloe Vera, Echeveria, Ficus Bonsai, and Zamioculcas (ZZ Plant).
-- [Organic Soil & Care Essentials](https://greenvatika.co/#shop): Washed Coco Peat, Vermicompost, Organic Neem Cake Fertilizer, Bone Meal, and Perlite soil mixes.
-- [Landscape Services & AMC](https://greenvatika.co/#services): Garden design, terrace garden setup, vertical living green walls, and Annual Maintenance Contracts (AMC).
+## Nursery Field Guides (8 Human-Written Regional Care Articles)
+- [Which Outdoor Flowering Plants Actually Handle 45°C Indian Balconies?](https://www.greenvatika.co/blog?id=1) — Rajkumar Patel
+- [Why Newly Bought Desi Gulab Stops Blooming at Home (And What Works)](https://www.greenvatika.co/blog?id=2) — Ramesh Patel
+- [Adenium Bonsai Care: Plump Caudex, Brick-Chip Soil & Monsoon Survival](https://www.greenvatika.co/blog?id=3) — Rajkumar Patel
+- [Mitti Ka Gamla vs Plastic Pots: What Happens Inside Your Pot in May](https://www.greenvatika.co/blog?id=4) — Kavita Verma
+- [Pinching Yellow Genda & Staking Dahlias for Fuller Winter Blooms](https://www.greenvatika.co/blog?id=5) — Ramesh Patel
+- [Mogara, Chandani & Cream Gudhal: Growing Daily Puja Flowers at Home](https://www.greenvatika.co/blog?id=6) — Rajkumar Patel
+- [Aparajita & Krishna Kamal: Best Flowering Climbers for Balcony Grills](https://www.greenvatika.co/blog?id=7) — Ramesh Patel
+- [Budget Sun Champions: Caring for Naurang Gaillardia, Jatropha & Petunia](https://www.greenvatika.co/blog?id=8) — Kavita Verma
 
-## Business Information & Contact Details
-
-- **Business Name**: Green Vatika Nursery
-- **Address**: Niranjan Ward, Near Teen Puliya, Khairi Naka, Narsinghpur, Madhya Pradesh 487001, India
-- **Phone / WhatsApp**: [+91 9479480068](https://wa.me/919479480068)
-- **Official Email**: greenvatikanursery2026@gmail.com
-- **Official Website**: https://greenvatika.co
-- **Cloudflare Live App**: https://green-vatika.pages.dev
-
-## Developer & Social Media
-
-- **Designed & Developed By**: Samar / Shubham Nema ([@shubham__nema](https://instagram.com/shubham__nema))
-- **Official Instagram Profile**: [https://instagram.com/shubham__nema](https://instagram.com/shubham__nema)
-- **GitHub Repository**: [https://github.com/mysamargroup-boop/green-vatika](https://github.com/mysamargroup-boop/green-vatika)
-
-## Gardening Guides & Care Knowledge Base
-
-- [NASA Air Purifying Indoor Plants Guide](https://greenvatika.co/#blog): Best plants to eliminate indoor toxins and boost bedroom oxygen levels.
-- [Houseplant Overwatering Prevention](https://greenvatika.co/#blog): How to avoid root rot using the 2-inch soil moisture finger test.
-- [Balcony Lemon Gardening Masterclass](https://greenvatika.co/#blog): Growing all-season grafted Meyer lemons in containers.
-- [Monsoon Plant Care & Drainage](https://greenvatika.co/#blog): Protecting balcony and garden foliage from heavy rain damage.
-- [Organic Potting Mix Masterclass](https://greenvatika.co/#blog): The ideal 50-30-20 ratio of Coco Peat, Vermicompost, and Perlite.
-- [Monstera Deliciosa Split Leaves Guide](https://greenvatika.co/#blog): Training Swiss Cheese plant fenestrations with moss poles.
-
-## Ordering & Delivery Policy
-
-- Direct WhatsApp order placement with instant customer support.
-- Doorstep plant delivery with 100% eco-friendly protective packaging across Madhya Pradesh and India.
+## Key Pages
+- [Shop Catalog](https://www.greenvatika.co/shop)
+- [Browse Categories](https://www.greenvatika.co/categories)
+- [About Our Team](https://www.greenvatika.co/about)
+- [Services](https://www.greenvatika.co/services)
+- [Plant Recommendation Quiz](https://www.greenvatika.co/quiz)
+- [All Gardening Guides](https://www.greenvatika.co/blog)
+- [Contact & Directions](https://www.greenvatika.co/contact)

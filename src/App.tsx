@@ -112,18 +112,10 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Ensure scroll is anchored to top (0, 0) and dispatch GA4 & Meta Pixel pageview on view change
+  // Ensure scroll is anchored to top (0, 0) on view navigation
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'page_view', {
-        page_title: document.title,
-        page_location: window.location.href,
-        page_path: window.location.pathname + (window.location.hash || ''),
-      });
-    }
-    trackMetaPageView();
-  }, [currentView, activeProductView]);
+  }, [currentView, activeProductView, selectedBlogPost]);
 
   // Dynamic Document Title & Meta Description updater based on currentView & active product
   useEffect(() => {
@@ -141,8 +133,8 @@ export default function App() {
         desc: 'Explore our wide range of plant categories including Indoor, Outdoor, Flowering, Fruit trees, Succulents, Bonsai, Pots, and Gardening Tools.',
       },
       shop: {
-        title: 'Shop Plants & Gardening Supplies — Green Vatika Nursery',
-        desc: 'Browse our complete catalog of air-purifying house plants, fruit trees, exotic succulents, and handcrafted pots with express delivery.',
+        title: 'Shop Flowering Plants, Adenium Bonsai & Terracotta Pots — Green Vatika',
+        desc: 'Browse acclimatized outdoor flowering plants, desi roses, climbers, Adenium bonsai, and baked clay terracotta gamlas ready for pickup at our Narsinghpur nursery.',
       },
       quiz: {
         title: 'Plant Matcher Quiz — Find Your Perfect Plant | Green Vatika',
@@ -169,8 +161,8 @@ export default function App() {
         desc: activeProductView ? activeProductView.description : 'Detailed plant specifications, care instructions, and online ordering.',
       },
       checkout: {
-        title: 'Order Checkout — Green Vatika Nursery',
-        desc: 'Complete your plant purchase with express delivery scheduling and instant WhatsApp confirmation.',
+        title: 'Nursery Pickup Booking — Green Vatika Nursery',
+        desc: 'Reserve healthy flowering plants, Adenium bonsai, and terracotta pots for pickup at our Teen Puliya nursery in Narsinghpur via WhatsApp.',
       },
       privacy: {
         title: 'Privacy Policy — Green Vatika Nursery',
@@ -189,7 +181,108 @@ export default function App() {
     if (metaDesc) {
       metaDesc.setAttribute('content', currentMeta.desc);
     }
-  }, [currentView, activeProductView]);
+
+    const canonicalBase = 'https://www.greenvatika.co';
+    let canonicalPath = '/';
+    if (currentView === 'product' && activeProductView) {
+      canonicalPath = `/product/${getCategorySlug(activeProductView.category)}/${activeProductView.id}`;
+    } else if (currentView === 'blog-post' && selectedBlogPost) {
+      canonicalPath = `/blog?id=${selectedBlogPost.id}`;
+    } else if (currentView !== 'home') {
+      canonicalPath = `/${currentView}`;
+    }
+    const canonicalUrl = `${canonicalBase}${canonicalPath}`;
+    const ogImageUrl =
+      currentView === 'product' && activeProductView
+        ? `${canonicalBase}${activeProductView.image}`
+        : currentView === 'blog-post' && selectedBlogPost
+        ? `${canonicalBase}${selectedBlogPost.image}`
+        : `${canonicalBase}/og-cover.jpg`;
+
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (canonicalLink) {
+      canonicalLink.setAttribute('href', canonicalUrl);
+    }
+    const setMetaProp = (selector: string, val: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', val);
+    };
+    setMetaProp('meta[property="og:url"]', canonicalUrl);
+    setMetaProp('meta[property="og:title"]', currentMeta.title);
+    setMetaProp('meta[property="og:description"]', currentMeta.desc);
+    setMetaProp('meta[property="og:image"]', ogImageUrl);
+    setMetaProp('meta[name="twitter:title"]', currentMeta.title);
+    setMetaProp('meta[name="twitter:description"]', currentMeta.desc);
+    setMetaProp('meta[name="twitter:image"]', ogImageUrl);
+
+    const schemaId = 'dynamic-route-schema';
+    const existingSchema = document.getElementById(schemaId);
+    if (currentView === 'blog-post' && selectedBlogPost) {
+      const blogSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: selectedBlogPost.title,
+        description: selectedBlogPost.excerpt,
+        image: `${canonicalBase}${selectedBlogPost.image}`,
+        datePublished: selectedBlogPost.date,
+        author: {
+          '@type': 'Person',
+          name: selectedBlogPost.author,
+          jobTitle: selectedBlogPost.authorRole || 'Green Vatika Nursery Specialist',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Green Vatika Nursery',
+          url: `${canonicalBase}/`,
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+      };
+      const scriptEl = existingSchema || document.createElement('script');
+      scriptEl.id = schemaId;
+      scriptEl.setAttribute('type', 'application/ld+json');
+      scriptEl.textContent = JSON.stringify(blogSchema);
+      if (!existingSchema) document.head.appendChild(scriptEl);
+    } else if (currentView === 'product' && activeProductView) {
+      const productSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: activeProductView.name,
+        description: activeProductView.description,
+        image: `${canonicalBase}${activeProductView.image}`,
+        category: activeProductView.category,
+        brand: {
+          '@type': 'Brand',
+          name: 'Green Vatika Nursery',
+        },
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          price: activeProductView.price,
+          availability: 'https://schema.org/InStock',
+          url: canonicalUrl,
+        },
+      };
+      const scriptEl = existingSchema || document.createElement('script');
+      scriptEl.id = schemaId;
+      scriptEl.setAttribute('type', 'application/ld+json');
+      scriptEl.textContent = JSON.stringify(productSchema);
+      if (!existingSchema) document.head.appendChild(scriptEl);
+    } else if (existingSchema) {
+      existingSchema.remove();
+    }
+
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'page_view', {
+        page_title: currentMeta.title,
+        page_location: window.location.href,
+        page_path: window.location.pathname + window.location.search + (window.location.hash || ''),
+      });
+    }
+    trackMetaPageView();
+  }, [currentView, activeProductView, selectedBlogPost]);
 
   // Sync dark mode class with root html element
   useEffect(() => {
@@ -515,7 +608,10 @@ export default function App() {
               <ServicesSection />
             </ScrollSkeletonContainer>
             <TestimonialsSection />
-            <BlogSection onSelectPost={openBlogPostPage} />
+            <BlogSection
+              onSelectPost={openBlogPostPage}
+              onViewAllBlogs={() => navigateToView('blog')}
+            />
 
             {/* Ugaao Signature Pattern: Stuck with Plant Care? WhatsApp Doctor Banner */}
             <WhatsAppDoctorBanner />

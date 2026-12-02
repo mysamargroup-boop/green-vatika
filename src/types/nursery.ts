@@ -73,6 +73,7 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   author: string;
+  authorRole?: string;
   date: string;
   readTime: string;
   category: string;
@@ -80,6 +81,7 @@ export interface BlogPost {
   content: string[];
   tableOfContents?: string[];
   tags?: string[];
+  relatedPlantIds?: string[];
   sections?: BlogSectionItem[];
 }
 

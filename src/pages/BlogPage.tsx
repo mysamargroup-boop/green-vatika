@@ -13,8 +13,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onBack, onSelectPost }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
-  // Categories list derived from blog posts
-  const categories = ['All', 'Outdoor Gardening', 'Balcony Gardening', 'Plant Care', 'Bonsai Care'];
+  // Categories list derived dynamically from blog posts
+  const categories = ['All', ...Array.from(new Set(blogPostsData.map((post) => post.category)))];
 
   // Filtered posts
   const filteredPosts = blogPostsData.filter((post) => {
@@ -177,63 +177,71 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onBack, onSelectPost }) => {
               {filteredPosts.map((post) => (
                 <article
                   key={post.id}
-                  onClick={() => onSelectPost(post)}
-                  className="group bg-card rounded-2xl sm:rounded-3xl border border-border/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                  className="group bg-card rounded-2xl sm:rounded-3xl border border-border/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-primary/40 transition-all duration-300 flex flex-col justify-between"
                 >
-                  {/* Article Thumbnail */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-secondary/30">
-                    <LazyImage
-                      src={post.image}
-                      alt={post.title}
-                      aspectRatio="aspect-[16/10]"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-emerald-300 border border-emerald-400/20">
-                        {post.category}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Body Content */}
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground font-medium">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="h-3.5 w-3.5" /> {post.date}
-                        </span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="h-3.5 w-3.5" /> {post.readTime}
+                  <a
+                    href={`/blog?id=${post.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectPost(post);
+                    }}
+                    className="flex-1 flex flex-col justify-between cursor-pointer text-left"
+                  >
+                    {/* Article Thumbnail */}
+                    <div className="relative aspect-[16/10] overflow-hidden bg-secondary/30">
+                      <LazyImage
+                        src={post.image}
+                        alt={post.title}
+                        aspectRatio="aspect-[16/10]"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3">
+                        <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-emerald-300 border border-emerald-400/20">
+                          {post.category}
                         </span>
                       </div>
-
-                      <h3 className="font-heading font-extrabold text-base sm:text-lg text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
-                        {post.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-muted-foreground line-clamp-3 leading-relaxed">
-                        {post.excerpt}
-                      </p>
                     </div>
 
-                    {/* Author & Read Action */}
-                    <div className="pt-4 border-t border-border/50 flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-2">
-                        <div className="h-7 w-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-[10px]">
-                          <User className="h-3.5 w-3.5" />
+                    {/* Body Content */}
+                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground font-medium">
+                          <span className="flex items-center gap-1">
+                            <Calendar className="h-3.5 w-3.5" /> {post.date}
+                          </span>
+                          <span>•</span>
+                          <span className="flex items-center gap-1">
+                            <Clock className="h-3.5 w-3.5" /> {post.readTime}
+                          </span>
                         </div>
-                        <span className="font-bold text-foreground truncate max-w-[120px]">
-                          {post.author}
-                        </span>
+
+                        <h3 className="font-heading font-extrabold text-base sm:text-lg text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                          {post.title}
+                        </h3>
+
+                        <p className="text-xs sm:text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+                          {post.excerpt}
+                        </p>
                       </div>
 
-                      <span className="font-bold text-primary group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                        <span>Read</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </span>
+                      {/* Author & Read Action */}
+                      <div className="pt-4 border-t border-border/50 flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-2">
+                          <div className="h-7 w-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-[10px]">
+                            <User className="h-3.5 w-3.5" />
+                          </div>
+                          <span className="font-bold text-foreground truncate max-w-[120px]">
+                            {post.author}
+                          </span>
+                        </div>
+
+                        <span className="font-bold text-primary group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                          <span>Read</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                  </a>
                 </article>
               ))}
             </div>

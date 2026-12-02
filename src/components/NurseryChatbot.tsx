@@ -109,10 +109,14 @@ const findMatchingPlant = (query: string): Plant | undefined => {
     'yellow-marigold-genda': ['marigold', 'genda', 'tagetes', 'yellow genda', 'pooja flower'],
     'aparajita-blue-pea': ['aparajita', 'blue pea', 'shankhpushpi', 'clitoria'],
     'chandani-crepe-jasmine': ['chandani', 'chandni', 'crepe jasmine', 'tabernaemontana'],
-    'dahlia-pompom': ['dahlia', 'dinnerplate', 'winter flower'],
+    'dahlia-magenta-bloom': ['dahlia', 'dinnerplate', 'winter flower'],
     'mogara-arabian-jasmine': ['mogara', 'mogra', 'arabian jasmine', 'jasminum sambac', 'fragrant jasmine'],
     'krishna-kamal-passionflower': ['krishna kamal', 'passion flower', 'passionflower', 'passiflora', 'kaurav pandav'],
-    'terracotta-pot-traditional': ['pot', 'pots', 'gamla', 'gamle', 'terracotta', 'mitti ka gamla', 'clay pot'],
+    'naurang-gaillardia-blanket-flower': ['gaillardia', 'naurang', 'blanket flower', 'genda type'],
+    'jatropha-coral-plant': ['jatropha', 'coral bush', 'spicy jatropha', 'red jatropha'],
+    'petunia-pink-bloom': ['petunia', 'pink flower', 'trumpet flower'],
+    'gudhal-cream-hibiscus': ['gudhal', 'hibiscus', 'gurhal', 'shoe flower', 'cream hibiscus'],
+    'handcrafted-terracotta-planter': ['pot', 'pots', 'gamla', 'gamle', 'terracotta', 'mitti ka gamla', 'clay pot'],
   };
 
   for (const [plantId, keywords] of Object.entries(aliases)) {

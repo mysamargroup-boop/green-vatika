@@ -29,7 +29,7 @@ export const LazyImage: React.FC<LazyImageProps> = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: '50px' }
+      { threshold: 0.01, rootMargin: '400px 0px' }
     );
 
     if (imgRef.current) {
@@ -72,7 +72,7 @@ export const LazyImage: React.FC<LazyImageProps> = ({
             decoding="async"
             onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
-            className={`w-full h-full object-cover transition-all duration-700 ease-out ${
+            className={`w-full h-full object-cover transition-all duration-300 ease-out ${
               isLoaded ? 'opacity-100 scale-100 blur-0' : 'opacity-0 scale-95 blur-xs'
             }`}
           />

@@ -17,36 +17,27 @@ export const LazyImage: React.FC<LazyImageProps> = ({
   skeletonClassName = '',
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [isInView, setIsInView] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const imgRef = useRef<HTMLDivElement>(null);
+  const imgElementRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.01, rootMargin: '400px 0px' }
-    );
-
-    if (imgRef.current) {
-      observer.observe(imgRef.current);
+    setHasError(false);
+    const el = imgElementRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setIsLoaded(true);
+    } else {
+      setIsLoaded(false);
     }
-
-    return () => observer.disconnect();
-  }, []);
+  }, [src]);
 
   return (
-    <div ref={imgRef} className={`relative overflow-hidden ${aspectRatio} ${className}`}>
-      {/* Grey Skeleton Shimmer Placeholder */}
+    <div className={`relative overflow-hidden ${aspectRatio} ${className}`}>
+      {/* Grey Skeleton Shimmer Placeholder until image finishes decoding */}
       {!isLoaded && !hasError && src && (
         <Skeleton
           width="w-full"
           height="h-full"
-          className={`absolute inset-0 z-10 ${skeletonClassName}`}
+          className={`absolute inset-0 z-10 pointer-events-none ${skeletonClassName}`}
           borderRadius="rounded-none"
         />
       )}
@@ -64,19 +55,18 @@ export const LazyImage: React.FC<LazyImageProps> = ({
           </span>
         </div>
       ) : (
-        isInView && (
-          <img
-            src={src}
-            alt={alt}
-            loading="lazy"
-            decoding="async"
-            onLoad={() => setIsLoaded(true)}
-            onError={() => setHasError(true)}
-            className={`w-full h-full object-cover transition-all duration-300 ease-out ${
-              isLoaded ? 'opacity-100 scale-100 blur-0' : 'opacity-0 scale-95 blur-xs'
-            }`}
-          />
-        )
+        <img
+          ref={imgElementRef}
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setIsLoaded(true)}
+          onError={() => setHasError(true)}
+          className={`w-full h-full object-cover transition-opacity duration-300 ease-out ${
+            isLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
       )}
     </div>
   );

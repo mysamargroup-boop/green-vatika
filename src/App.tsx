@@ -560,7 +560,7 @@ export default function App() {
             <CuratedCollectionSlider
               title="Most Loved & Bestsellers"
               subtitle="Cultivated with organic care and handpicked by our nursery garden specialists."
-              plants={plantsData.slice(0, 8)}
+              plants={plantsData.slice(0, 16)}
               onSelectPlant={(plant) => openProductPage(plant)}
               onAddToCart={(plant) => handleAddToCart(plant)}
               onBuyNowDirect={(plant) => handleBuyNowDirect(plant)}
@@ -570,7 +570,7 @@ export default function App() {
             <CuratedCollectionSlider
               title="Beginner Friendly Plants"
               subtitle="Tough, sun-hardy varieties that thrive with minimal watering and forgiving care."
-              plants={plantsData.slice(6, 14)}
+              plants={plantsData.slice(16, 32)}
               onSelectPlant={(plant) => openProductPage(plant)}
               onAddToCart={(plant) => handleAddToCart(plant)}
               onBuyNowDirect={(plant) => handleBuyNowDirect(plant)}

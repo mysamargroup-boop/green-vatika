@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Main Landing Page -->
+  <!-- Main & Core Storefront Pages -->
   <url>
     <loc>https://www.greenvatika.co/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-
-  <!-- Core Storefront Pages -->
   <url>
     <loc>https://www.greenvatika.co/shop</loc>
     <lastmod>2026-12-02</lastmod>
@@ -52,7 +50,7 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- Product Catalog (13 Plants + 1 Terracotta Gamla) -->
+  <!-- Complete Nursery Catalog (32 items: 31 Plants + 1 Terracotta Gamla) -->
   <url>
     <loc>https://www.greenvatika.co/product/outdoor/adenium-bonsai-desert-rose</loc>
     <lastmod>2026-12-02</lastmod>
@@ -75,19 +73,19 @@
     <loc>https://www.greenvatika.co/product/flowering/yellow-marigold-genda</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.greenvatika.co/product/flowering/dahlia-magenta-bloom</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.greenvatika.co/product/flowering/aparajita-blue-pea</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.greenvatika.co/product/flowering/mogara-arabian-jasmine</loc>
@@ -99,31 +97,31 @@
     <loc>https://www.greenvatika.co/product/flowering/chandani-crepe-jasmine</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.greenvatika.co/product/flowering/krishna-kamal-passionflower</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.greenvatika.co/product/flowering/naurang-gaillardia-blanket-flower</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.greenvatika.co/product/flowering/jatropha-coral-plant</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.greenvatika.co/product/flowering/petunia-pink-bloom</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.greenvatika.co/product/flowering/gudhal-cream-hibiscus</loc>
@@ -132,10 +130,118 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.greenvatika.co/product/flowering/genda-orange-marigold</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/ixora-scarlet-bush</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/sada-suhagan-periwinkle</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/sevanti-yellow-chrysanthemum</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/torenia-wishbone-flower</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/outdoor/red-oleander-kaner</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/aster-daisy-bloom</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/begonia-wax-bloom</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/outdoor/begum-bahar-tibouchina</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/dianthus-sweet-william</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/gerbera-daisy-duo</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/juhi-sweet-jasmine</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/outdoor/madhu-kamini-murraya</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/outdoor/madhumalti-rangoon-creeper</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/nag-champa-plumeria</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/salvia-scarlet-sage</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/outdoor/tecoma-yellow-bells</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.greenvatika.co/product/flowering/zinnia-garden-bloom</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.greenvatika.co/product/pots/handcrafted-terracotta-planter</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.85</priority>
   </url>
 
   <!-- Nursery Care Field Guides (8 Articles) -->

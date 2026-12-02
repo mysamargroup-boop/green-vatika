@@ -29,7 +29,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const [lightFilter, setLightFilter] = useState<string>('all');
   const [wishlist, setWishlist] = useState<string[]>([]);
 
-  const categories = ['All', 'Flowering', 'Outdoor', 'Bonsai', 'Pots'];
+  const categories = ['All', 'Flowering', 'Outdoor', 'Fragrant', 'Climbers', 'Bonsai', 'Pots'];
 
   const toggleWishlist = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -57,10 +57,17 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const filteredPlants = useMemo(() => {
     return plantsData
       .filter((plant) => {
+        const catQuery = activeCategory.toLowerCase();
+        const plantText = `${plant.id} ${plant.name} ${plant.description}`.toLowerCase();
         const matchesCategory =
           activeCategory === 'All' ||
-          plant.category.toLowerCase().includes(activeCategory.toLowerCase()) ||
-          (activeCategory === 'Flowering' && plant.category === 'Outdoor');
+          plant.category.toLowerCase().includes(catQuery) ||
+          (catQuery === 'bonsai' &&
+            (plant.id.includes('bonsai') || plant.id.includes('adenium') || plant.id.includes('nag-champa'))) ||
+          (catQuery === 'fragrant' &&
+            /(rose|mogara|chandani|juhi|kamini|nag-champa|madhumalti)/i.test(plantText)) ||
+          (catQuery === 'climbers' &&
+            /(aparajita|krishna-kamal|bougainvillea|madhumalti|juhi|vine|creeper)/i.test(plantText));
 
         const matchesSearch =
           plant.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

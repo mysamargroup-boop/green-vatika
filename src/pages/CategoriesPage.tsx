@@ -21,46 +21,46 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({ onBack, onSelect
     keyPlants: string[];
   }> = {
     flowering: {
-      startingPrice: 45,
+      startingPrice: 35,
       sunlight: '6-8 Hours Sun',
       watering: 'Alternate Days',
       idealFor: 'Balconies & Courtyards',
-      keyPlants: ['Desi Red Rose', 'Yellow Marigold', 'Dinnerplate Dahlia', 'Aparajita'],
+      keyPlants: ['Desi Red Rose', 'Sevanti', 'Ixora', 'Torenia', 'Sada Suhagan'],
     },
     outdoor: {
-      startingPrice: 100,
+      startingPrice: 70,
       sunlight: 'Direct Sun (Up to 45°C)',
       watering: 'Low to Moderate',
       idealFor: 'Open Terraces & Gardens',
-      keyPlants: ['Adenium Obesum', 'Bougainvillea', 'Sun-Hardened Shrubs'],
+      keyPlants: ['Adenium Obesum', 'Bougainvillea', 'Red Oleander (Kaner)', 'Tecoma'],
     },
     bonsai: {
       startingPrice: 100,
       sunlight: 'Full Sunlight',
       watering: 'Once a Week',
       idealFor: 'Sculptural Balcony Decor',
-      keyPlants: ['Fat-Caudex Adenium', 'Desert Rose', 'Succulent Bonsai'],
+      keyPlants: ['Adenium Desert Rose', 'Nag Champa Plumeria', 'Madhu Kamini'],
     },
     pots: {
       startingPrice: 60,
       sunlight: 'All-Weather Ceramic & Clay',
       watering: 'Porous Aerated Drainage',
       idealFor: 'Root Cooling & Healthy Growth',
-      keyPlants: ['Baked Terracotta Gamla', 'Kiln-Fired Artisan Pots', 'Saucer Trays'],
+      keyPlants: ['Baked Terracotta Gamla', 'Porous Root-Cooling Clay'],
     },
     fragrant: {
       startingPrice: 50,
       sunlight: '4-6 Hours Sun',
       watering: 'Keep Lightly Moist',
       idealFor: 'Morning Pooja & Evening Balcony',
-      keyPlants: ['Desi Gulab', 'Arabian Mogra', 'Star Chandni', 'Sweet Jasmine'],
+      keyPlants: ['Desi Gulab', 'Mogara', 'Chandani', 'Juhi', 'Madhu Kamini'],
     },
     climbers: {
       startingPrice: 50,
       sunlight: 'Full Direct Sun',
       watering: 'Moderate',
       idealFor: 'Balcony Railings & Pergolas',
-      keyPlants: ['Blue Aparajita Pea', 'Krishna Kamal Passion', 'Bougainvillea Vine'],
+      keyPlants: ['Blue Aparajita Pea', 'Krishna Kamal Passion', 'Madhumalti', 'Juhi'],
     },
   };
 
@@ -121,7 +121,7 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({ onBack, onSelect
                 <span className="text-xs text-white/90 font-medium">Native Sun-Hardy</span>
               </div>
               <div className="bg-white/10 backdrop-blur-md rounded-2xl px-4 py-2.5 border border-white/15 flex items-center gap-2.5">
-                <span className="font-heading font-black text-xl text-white">₹45+</span>
+                <span className="font-heading font-black text-xl text-white">₹35+</span>
                 <span className="text-xs text-white/90 font-medium">Nursery Grower Rates</span>
               </div>
             </div>

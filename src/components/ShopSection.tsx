@@ -28,15 +28,22 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
   const categories = [
     { label: 'All Plants', key: 'All' },
     { label: 'Flowering & Roses', key: 'Flowering' },
-    { label: 'Outdoor & Bonsai', key: 'Outdoor' },
+    { label: 'Outdoor & Shrubs', key: 'Outdoor' },
     { label: 'Bonsai Collection', key: 'Bonsai' },
     { label: 'Under ₹100', key: 'Budget' },
   ];
 
+  const isBonsaiPlant = (p: Plant) =>
+    p.category.toLowerCase().includes('bonsai') ||
+    p.id.includes('bonsai') ||
+    p.id.includes('adenium') ||
+    p.id.includes('nag-champa');
+
   const getCategoryCount = (key: string) => {
     if (key === 'All') return plantsData.length;
-    if (key === 'Budget') return plantsData.filter((p) => p.price <= 100).length;
-    if (key === 'Outdoor') return plantsData.filter((p) => p.category.toLowerCase().includes('outdoor') || p.category.toLowerCase().includes('bonsai')).length;
+    if (key === 'Budget') return plantsData.filter((p) => p.price <= 100 && p.category !== 'Pots').length;
+    if (key === 'Bonsai') return plantsData.filter(isBonsaiPlant).length;
+    if (key === 'Outdoor') return plantsData.filter((p) => p.category.toLowerCase().includes('outdoor') || isBonsaiPlant(p)).length;
     return plantsData.filter((p) => p.category.toLowerCase().includes(key.toLowerCase())).length;
   };
 
@@ -70,9 +77,11 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
           activeTab === 'All'
             ? true
             : activeTab === 'Budget'
-            ? plant.price <= 100
+            ? plant.price <= 100 && plant.category !== 'Pots'
+            : activeTab === 'Bonsai'
+            ? isBonsaiPlant(plant)
             : activeTab === 'Outdoor'
-            ? plant.category.toLowerCase().includes('outdoor') || plant.category.toLowerCase().includes('bonsai')
+            ? plant.category.toLowerCase().includes('outdoor') || isBonsaiPlant(plant)
             : plant.category.toLowerCase().includes(activeTab.toLowerCase());
         const matchesSearch =
           plant.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

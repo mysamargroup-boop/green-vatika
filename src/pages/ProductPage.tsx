@@ -94,62 +94,78 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   const relatedPlants = [...categoryMatches, ...fallbackMatches].slice(0, 4);
 
   // FAQs for this plant
-  const faqs = [
-    {
-      q: `How is my ${plant.name} packaged for delivery?`,
-      a: `Every ${plant.name} is delivered in a breathable, specialized plant transit box. The root ball is fortified with nutrient-rich soil and a moisture-lock seal to prevent any transit dehydration or root shock.`
-    },
-    {
-      q: 'What is the Green Vatika 7-Day Live Plant Replacement Guarantee?',
-      a: 'We guarantee 100% healthy arrival. If your plant suffers transit shock, broken stems, or wilting within 7 days of delivery, simply WhatsApp us a photo (+91 94794 80068) and we will send a free replacement or complete refund immediately.'
-    },
-    {
-      q: 'How should I care for this plant upon unboxing?',
-      a: 'Unbox gently, place in a shaded, well-ventilated spot for 24-48 hours to acclimate, and check the topsoil. Water only if the top 1-inch soil feels completely dry. Avoid direct scorching sun on Day 1.'
-    },
-    {
-      q: 'Can I add a decorative ceramic or terracotta gamla?',
-      a: 'Yes! You can toggle the "Planter Add-on" (+₹60) to receive an artisanal handcrafted terracotta pot. If not selected, the plant arrives in our professional nursery root-ball grower sleeve.'
-    },
-    {
-      q: 'How do I contact the Plant Doctor for watering or fertilizer questions?',
-      a: 'Our senior horticulturists are available on WhatsApp (+91 94794 80068). Send pictures of your plant anytime for free customized watering advice, pest diagnosis, and organic bloom boosters.'
-    }
-  ];
+  const isPotItem = plant.category === 'Pots';
+  const faqs = isPotItem
+    ? [
+        {
+          q: 'How do I reserve or buy this Handcrafted Terracotta Clay Gamla?',
+          a: 'Online courier shipping for heavy clay pots and live plants is paused. Tap "Book Order via WhatsApp" (+91 94794 80068) or visit our Teen Puliya, Khairi Naka nursery in Narsinghpur to inspect and pick up your gamla directly.'
+        },
+        {
+          q: 'Does the 8-inch clay gamla include drainage holes?',
+          a: 'Yes! Each pot comes with a pre-drilled bottom drainage hole and breathable porous kiln-fired clay walls to keep roots cool through Narsinghpur summers.'
+        },
+        {
+          q: 'Can the nursery team repot my chosen flowering plant into this gamla?',
+          a: 'Yes! Bring or select any nursery flowering plant at our Teen Puliya bed and our malis will pot it cleanly using loose vermicompost-sand nursery mix.'
+        }
+      ]
+    : [
+        {
+          q: `How is my ${plant.name} prepared for nursery pickup?`,
+          a: `Every ${plant.name} is raised in an established nursery grower sleeve with rich red-loam and vermicompost root-ball mix, watered and inspected before you collect it at Teen Puliya, Narsinghpur.`
+        },
+        {
+          q: 'Is pan-India online courier shipping currently available?',
+          a: 'Online courier shipping is temporarily paused so live buds and root-balls never endure dark multi-day parcels. You can reserve varieties via WhatsApp (+91 94794 80068) for direct Narsinghpur nursery pickup or local arrangement.'
+        },
+        {
+          q: 'How should I care for this plant during the first 48 hours at home?',
+          a: 'Place the polybag or newly potted plant in bright morning sun for 1–2 days before shifting to its permanent sunny balcony spot. Water thoroughly once the top 1 inch of soil feels dry.'
+        },
+        {
+          q: 'Can I add a breathable 8-inch clay terracotta gamla?',
+          a: 'Yes! Toggle the "Planter Add-on" (+₹60) to reserve a baked earthen terracotta pot alongside your nursery grower polybag.'
+        },
+        {
+          q: 'How do I contact the Plant Doctor for watering or fertilizer questions?',
+          a: 'Our senior horticulturists are available on WhatsApp (+91 94794 80068). Send pictures of your plant anytime for free customized watering advice, pest diagnosis, and organic bloom tips.'
+        }
+      ];
 
-  // Customer Reviews Data
+  // Regional Customer Reviews Data
   const customerReviews = [
     {
-      name: 'Kavita Roy',
-      location: 'Delhi',
+      name: 'Prashant Tiwari',
+      location: 'Narsinghpur',
       rating: 5,
       date: '2 days ago',
       title: 'Healthy roots & fresh buds!',
-      text: `Ordered ${plant.name} and received it in pristine condition with lush green leaves and multiple fresh buds. Soil was moist and packaging was top-notch.`
+      text: `Picked up ${plant.name} from the Teen Puliya beds in pristine condition with sturdy stems and multiple fresh buds. Nursery soil mix is super aerated.`
     },
     {
-      name: 'Sameer Sen',
-      location: 'Mumbai',
+      name: 'Sunita Patel',
+      location: 'Kareli, MP',
       rating: 5,
       date: '1 week ago',
-      title: 'Surpassed nursery expectations',
-      text: 'Sturdy root system and vibrant foliage. Much healthier than local market saplings. Acclimated within 2 days on my balcony.'
+      title: 'Stronger than roadside saplings',
+      text: 'Well-established root system and vibrant foliage. Acclimated smoothly on our south terrace within 2 days.'
     },
     {
       name: 'Anita Verma',
-      location: 'Bengaluru',
+      location: 'Gotegaon, MP',
       rating: 5,
       date: '3 days ago',
-      title: 'Exceptional transit packaging',
-      text: 'Packed with breathable soil-lock carton. No dropped leaves or soil spillage. Highly recommended for plant lovers!'
+      title: 'Honest advice & sturdy grower sleeve',
+      text: 'Reserved on WhatsApp and collected the next morning. They explained exact watering frequency and paired it with an 8-inch mitti gamla.'
     },
     {
-      name: 'Dr. Rajesh Patel',
-      location: 'Ahmedabad',
+      name: 'Dr. Rajesh Dubey',
+      location: 'Jabalpur',
       rating: 5,
       date: '5 days ago',
       title: 'Thriving with continuous blooms',
-      text: 'The organic soil mix included has great drainage. The plant has started flowering vigorously after following the care guidelines.'
+      text: 'Stopped by Teen Puliya on the way back and took several flowering varieties. The organic soil mix drains cleanly and keeps blooming.'
     }
   ];
 

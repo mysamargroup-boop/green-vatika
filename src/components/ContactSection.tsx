@@ -47,7 +47,7 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase text-muted-foreground">Phone & WhatsApp</div>
-                  <div className="font-heading font-extrabold text-lg text-foreground mt-0.5">+91-98765-43210</div>
+                  <div className="font-heading font-extrabold text-lg text-foreground mt-0.5">+91 94794 80068</div>
                 </div>
               </div>
 
@@ -57,7 +57,7 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase text-muted-foreground">Email Support</div>
-                  <div className="font-heading font-extrabold text-lg text-foreground mt-0.5">care@greenvatika.co</div>
+                  <div className="font-heading font-extrabold text-base sm:text-lg text-foreground mt-0.5 break-all">greenvatikanursery2026@gmail.com</div>
                 </div>
               </div>
 

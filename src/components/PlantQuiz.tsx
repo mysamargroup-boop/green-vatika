@@ -23,18 +23,36 @@ export const PlantQuiz: React.FC<PlantQuizProps> = ({ onSelectPlant, onAddToCart
   };
 
   const getMatchedPlants = (): Plant[] => {
-    return plantsData.filter((plant) => {
-      if (placement === 'balcony' && plant.category !== 'Outdoor' && plant.category !== 'Flowering' && plant.category !== 'Fruit') {
-        return false;
+    const livePlants = plantsData.filter((p) => p.category !== 'Pots');
+    const score = (plant: Plant): number => {
+      let pts = 0;
+      if (light === 'bright_shade') {
+        pts += plant.light === 'Bright Indirect' ? 10 : -5;
+      } else if (light === 'morning') {
+        pts += plant.light === 'Bright Indirect' ? 6 : 3;
+      } else if (light === 'direct') {
+        pts += plant.light === 'Direct Sunlight' ? 8 : 0;
       }
-      if (light === 'low' && plant.light === 'Direct Sunlight') {
-        return false;
+
+      if (placement === 'entrance') {
+        pts += plant.category === 'Outdoor' || plant.name.includes('Aparajita') || plant.name.includes('Krishna Kamal') ? 6 : 1;
+      } else if (placement === 'terrace') {
+        pts += plant.category === 'Outdoor' || plant.water === 'Low (Once/Week)' ? 5 : 2;
+      } else if (placement === 'veranda') {
+        pts += plant.light === 'Bright Indirect' ? 6 : 1;
+      } else if (placement === 'balcony') {
+        pts += plant.category === 'Flowering' ? 5 : 2;
       }
-      if (effort === 'easy' && plant.difficulty !== 'Easy') {
-        return false;
+
+      if (effort === 'easy') {
+        pts += plant.difficulty === 'Easy' ? 4 : -4;
+      } else if (effort === 'moderate') {
+        pts += plant.difficulty === 'Intermediate' ? 3 : 2;
       }
-      return true;
-    }).slice(0, 3);
+      return pts;
+    };
+
+    return [...livePlants].sort((a, b) => score(b) - score(a)).slice(0, 3);
   };
 
   const content = (
@@ -79,10 +97,10 @@ export const PlantQuiz: React.FC<PlantQuizProps> = ({ onSelectPlant, onAddToCart
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {[
-                { id: 'living', title: 'Living Room', desc: 'Spacious indoor ambient area' },
-                { id: 'bedroom', title: 'Bedroom Nightstand', desc: 'Oxygen purifying night companion' },
-                { id: 'balcony', title: 'Sunny Balcony & Terrace', desc: 'Outdoor direct sunlight & fresh air' },
-                { id: 'office', title: 'Office / Study Desk', desc: 'Compact desk top green accent' },
+                { id: 'terrace', title: 'Sunny Terrace & Rooftop', desc: 'Open sky with full heat & sun' },
+                { id: 'balcony', title: 'Sunlit Balcony & Railing', desc: 'Compact flowering pots & rail planters' },
+                { id: 'veranda', title: 'Shaded Veranda / Sit-Out', desc: 'Bright indirect light & morning breeze' },
+                { id: 'entrance', title: 'Porch, Gate & Garden Bed', desc: 'Hardy shrubs & flowering climbers' },
               ].map((opt) => (
                 <button
                   key={opt.id}
@@ -119,9 +137,9 @@ export const PlantQuiz: React.FC<PlantQuizProps> = ({ onSelectPlant, onAddToCart
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
               {[
-                { id: 'direct', title: 'Direct Sunlight', desc: '6+ hours of full sun' },
-                { id: 'bright', title: 'Bright Indirect Light', desc: 'Near large window, bright shade' },
-                { id: 'low', title: 'Low / Artificial Light', desc: 'Away from windows, AC room' },
+                { id: 'direct', title: 'Direct Sunlight', desc: '5–6+ hours of full outdoor sun' },
+                { id: 'morning', title: 'Morning Sun (2–4 hrs)', desc: 'East sun & light afternoon shade' },
+                { id: 'bright_shade', title: 'Bright Indirect Light', desc: 'Open veranda, no harsh noon glare' },
               ].map((opt) => (
                 <button
                   key={opt.id}

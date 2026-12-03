@@ -50,7 +50,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onBack }) => {
               <CheckCircle2 className="h-5 w-5 text-primary" /> 2. Use of Information
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed font-medium pl-7">
-              Your details are exclusively used to dispatch organic nursery plants, issue WhatsApp order updates, process returns under our 7-day plant freshness warranty, and provide lifetime horticulturist advice. We never sell or share your data with third parties.
+              Your details are exclusively used to reserve live nursery plants for pickup at our Narsinghpur beds, share WhatsApp availability updates, and provide lifetime horticulturist care advice. We never sell or share your data with third parties.
             </p>
           </section>
 
@@ -58,10 +58,10 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onBack }) => {
 
           <section className="space-y-3">
             <h2 className="font-heading text-xl font-bold text-foreground flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-primary" /> 3. 7-Day Plant Freshness & Transit Warranty
+              <CheckCircle2 className="h-5 w-5 text-primary" /> 3. Nursery Freshness &amp; Plant Selection Guarantee
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed font-medium pl-7">
-              All Green Vatika plants are hand-packed in eco-friendly protective cardboard boxes. If your plant arrives damaged or unhealthy, send us a photo on WhatsApp within 7 days for a 100% free plant replacement or full refund.
+              Every Green Vatika plant is inspected at Teen Puliya before handoff in breathable grower sleeves or clay gamlas. Visit with clear photos or WhatsApp our nursery team (+91 94794 80068) within 7 days for complimentary care guidance or nursery support.
             </p>
           </section>
 
@@ -72,7 +72,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onBack }) => {
               <CheckCircle2 className="h-5 w-5 text-primary" /> 4. Contact Nursery Help Desk
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed font-medium pl-7">
-              If you have any questions regarding your personal information, please write to us at <span className="font-bold text-primary">support@greenvatika.co</span> or visit us at Niranjan Ward, Teen Puliya, Khairi Naka, Narsinghpur, MP - 487001.
+              If you have any questions regarding your personal information, please write to us at <span className="font-bold text-primary">greenvatikanursery2026@gmail.com</span> or visit us at Niranjan Ward, Teen Puliya, Khairi Naka, Narsinghpur, MP - 487001.
             </p>
           </section>
         </div>

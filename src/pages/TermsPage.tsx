@@ -28,7 +28,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBack }) => {
           </div>
           <h1 className="font-heading text-3xl sm:text-4xl font-extrabold">Terms & Store Guidelines</h1>
           <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed font-medium">
-            Please review the terms governing orders, delivery timelines, and care guarantees at Green Vatika Nursery.
+            Please review the terms governing nursery pickup bookings, plant care guidelines, and direct WhatsApp inquiries at Green Vatika Nursery.
           </p>
         </div>
 
@@ -36,10 +36,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBack }) => {
         <div className="space-y-8 bg-card rounded-3xl border border-border/80 p-8 shadow-xl">
           <section className="space-y-3">
             <h2 className="font-heading text-xl font-bold text-foreground flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-primary" /> 1. Ordering & WhatsApp Confirmation
+              <CheckCircle2 className="h-5 w-5 text-primary" /> 1. Ordering &amp; WhatsApp Reservation
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed font-medium pl-7">
-              Orders placed on Green Vatika generate a structured WhatsApp summary sent directly to our nursery dispatch team. An order is confirmed once payment or Cash-On-Delivery confirmation is acknowledged by our team.
+              Orders placed on Green Vatika generate a structured WhatsApp inquiry sent directly to our Narsinghpur nursery team. Stock availability and pickup timing are confirmed once acknowledged by our nursery staff.
             </p>
           </section>
 
@@ -47,10 +47,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBack }) => {
 
           <section className="space-y-3">
             <h2 className="font-heading text-xl font-bold text-foreground flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-primary" /> 2. Delivery & Dispatch Timelines
+              <CheckCircle2 className="h-5 w-5 text-primary" /> 2. Nursery Pickup &amp; Dispatch Status
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed font-medium pl-7">
-              Local Narsinghpur orders are delivered within 24-48 hours. Express pan-India orders are dispatched within 2 business days in ventilated plant boxes with organic moisture soil wrapping.
+              Online pan-India courier shipping is currently paused to protect live root balls and blooms. All catalog plants and terracotta gamlas are available for direct pickup at Teen Puliya, Khairi Naka, Narsinghpur (MP), or local bulk arrangement via WhatsApp.
             </p>
           </section>
 
@@ -61,7 +61,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBack }) => {
               <CheckCircle2 className="h-5 w-5 text-primary" /> 3. Plant Care Responsibilities
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed font-medium pl-7">
-              Plants are living organisms. Every plant order includes a detailed sunlight, watering, and soil care card. Customers are encouraged to unpack plants immediately upon arrival and provide indirect sunlight.
+              Plants are living organisms. Every variety listing includes regional sunlight, watering, and soil guidance. After bringing plants home, let them settle cleanly in their recommended sun spot and water only when the top 1-inch soil dries out.
             </p>
           </section>
 
@@ -69,10 +69,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onBack }) => {
 
           <section className="space-y-3">
             <h2 className="font-heading text-xl font-bold text-foreground flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-primary" /> 4. Customer Support & Disputes
+              <CheckCircle2 className="h-5 w-5 text-primary" /> 4. Customer Support &amp; Bulk Inquiries
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed font-medium pl-7">
-              For order modifications, pincode inquiries, or bulk corporate plant orders, write to support@greenvatika.co or message our WhatsApp team at +91-98765-43210.
+              For stock availability, garden landscaping bookings, or bulk plant inquiries, write to greenvatikanursery2026@gmail.com or message our WhatsApp team at +91 94794 80068 / +91 91798 12429.
             </p>
           </section>
         </div>

@@ -21,17 +21,26 @@ export const PlantDetailModal: React.FC<PlantDetailModalProps> = ({ plant, onClo
   const [isWishlisted, setIsWishlisted] = useState<boolean>(false);
   const [includePot, setIncludePot] = useState<boolean>(false);
 
+  const isPotItem = plant.category === 'Pots';
   const potPrice = 60;
-  const unitPrice = plant.price + (includePot ? potPrice : 0);
-  const originalUnitPrice = (plant.originalPrice || Math.round(plant.price * 1.6)) + (includePot ? potPrice : 0);
+  const activeIncludePot = !isPotItem && includePot;
+  const unitPrice = plant.price + (activeIncludePot ? potPrice : 0);
+  const originalUnitPrice = (plant.originalPrice || Math.round(plant.price * 1.6)) + (activeIncludePot ? potPrice : 0);
   const totalPrice = unitPrice * quantity;
   const totalOriginalPrice = originalUnitPrice * quantity;
 
-  const potColors = ['Terracotta', 'Matte White', 'Forest Green', 'Charcoal'];
+  const potColors = ['Terracotta', 'Matte Cream', 'Earthen Natural'];
   const sizeOptions = ['Standard Grower Bag', 'Medium (1.5-2 ft)', 'Large (2.5+ ft)'];
 
   const handleAdd = () => {
-    onAddToCart(plant, quantity, selectedSize, selectedPotColor, includePot, potPrice);
+    onAddToCart(
+      plant,
+      quantity,
+      isPotItem ? '8-Inch Handcrafted Gamla' : selectedSize,
+      isPotItem ? 'Terracotta' : selectedPotColor,
+      activeIncludePot,
+      potPrice
+    );
     confetti({
       particleCount: 40,
       spread: 70,
@@ -91,7 +100,7 @@ export const PlantDetailModal: React.FC<PlantDetailModalProps> = ({ plant, onClo
             {/* Header */}
             <div>
               <div className="flex items-center justify-between text-xs text-primary font-bold mb-1">
-                <span>{plant.category} Plant</span>
+                <span>{isPotItem ? 'Handcrafted Planter' : `${plant.category} Plant`}</span>
                 <StarRating rating={plant.rating} size="xs" showNumeric={true} reviewsCount={plant.reviewsCount} />
               </div>
 
@@ -116,7 +125,7 @@ export const PlantDetailModal: React.FC<PlantDetailModalProps> = ({ plant, onClo
                   </span>
                 )}
               </div>
-              {includePot && (
+              {activeIncludePot && (
                 <div className="text-[11px] text-primary font-bold mt-1">
                   Includes ₹{potPrice * quantity} for {quantity} handcrafted planter(s)
                 </div>
@@ -128,15 +137,18 @@ export const PlantDetailModal: React.FC<PlantDetailModalProps> = ({ plant, onClo
               <PackageCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
               <div className="space-y-0.5 min-w-0">
                 <span className="font-extrabold uppercase tracking-wide block text-xs">
-                  Packaging &amp; Planter Notice
+                  {isPotItem ? 'Nursery Pickup Notice' : 'Nursery Sleeve & Planter Notice'}
                 </span>
                 <p className="text-muted-foreground font-medium text-[11px] leading-relaxed">
-                  Delivered in an eco-friendly nursery grower polybag with an enriched root-ball. Handcrafted terracotta gamla optional below.
+                  {isPotItem
+                    ? 'Artisan-baked 8-inch terracotta clay gamla inspected for cracks before pickup at Teen Puliya, Narsinghpur.'
+                    : 'Prepared in an eco-friendly nursery grower polybag with an enriched root-ball for Narsinghpur pickup. Handcrafted terracotta gamla optional below.'}
                 </p>
               </div>
             </div>
 
             {/* Interactive Pot Add-on Option Card */}
+            {!isPotItem && (
             <div
               role="checkbox"
               aria-checked={includePot}
@@ -182,6 +194,7 @@ export const PlantDetailModal: React.FC<PlantDetailModalProps> = ({ plant, onClo
                 </p>
               </div>
             </div>
+            )}
 
             <p className="text-sm text-muted-foreground leading-relaxed">{plant.description}</p>
 
@@ -212,8 +225,8 @@ export const PlantDetailModal: React.FC<PlantDetailModalProps> = ({ plant, onClo
                   <Wind className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-muted-foreground">Air Purifier</div>
-                  <div className="text-xs font-bold text-foreground">{plant.airPurifying ? 'NASA Certified' : 'Standard'}</div>
+                  <div className="text-[10px] uppercase font-bold text-muted-foreground">Atmosphere</div>
+                  <div className="text-xs font-bold text-foreground">{plant.airPurifying ? 'Air Refreshing' : 'Outdoor Hardy'}</div>
                 </div>
               </div>
 
@@ -229,9 +242,10 @@ export const PlantDetailModal: React.FC<PlantDetailModalProps> = ({ plant, onClo
             </div>
 
             {/* Option: Size Selector */}
+            {!isPotItem && (
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
-                Select Pot Size
+                Select Plant Stage
               </label>
               <div className="grid grid-cols-3 gap-2">
                 {sizeOptions.map((size) => (
@@ -249,11 +263,13 @@ export const PlantDetailModal: React.FC<PlantDetailModalProps> = ({ plant, onClo
                 ))}
               </div>
             </div>
+            )}
 
             {/* Option: Pot Color Selector */}
+            {!isPotItem && (
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
-                Select Planter Color
+                Select Planter Finish
               </label>
               <div className="flex items-center gap-2">
                 {potColors.map((color) => (
@@ -271,6 +287,7 @@ export const PlantDetailModal: React.FC<PlantDetailModalProps> = ({ plant, onClo
                 ))}
               </div>
             </div>
+            )}
 
             {/* Care Instructions Checklist */}
             <div>
